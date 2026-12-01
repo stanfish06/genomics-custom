@@ -1,0 +1,3 @@
+name,fasta,bowtie2_index,blacklist,gsize
+human_chr22,data/refs/smoke/chr22.fa,,data/refs/smoke/chr22.blacklist.bed,
+ecoli,data/refs/ecoli/genome.fa,,,
