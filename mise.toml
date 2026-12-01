@@ -1,0 +1,35 @@
+[tools]
+uv = "latest"
+lefthook = "latest"
+
+[settings]
+python.uv_venv_auto = true
+
+[tasks.format]
+run = '''
+#!/usr/bin/env nix
+#! nix develop {{config_root}} --command bash
+treefmt
+nextflow lint -format -harshil-alignment main.nf modules subworkflows workflows nextflow.config
+'''
+
+[tasks.smoke-data]
+run = [
+  "./scripts/fetch-refs.sh smoke",
+  "./scripts/make-smoke-data.sh",
+]
+
+[tasks.smoke]
+depends = ["smoke-data"]
+run = '''
+#!/usr/bin/env nix
+#! nix develop {{config_root}} --command bash
+nextflow run main.nf -profile smoke,docker --outdir results/smoke
+'''
+
+[tasks.clean]
+run = [
+  "rm -rf .nextflow*",
+  "rm -rf work",
+  "rm -rf results",
+]
